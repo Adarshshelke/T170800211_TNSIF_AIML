@@ -1,0 +1,63 @@
+==================================================
+  MACHINE OUTPUT PREDICTION SYSTEM - SETUP GUIDE
+==================================================
+
+--------------------------------------------------
+OPTION 1: RUN USING DOCKER (RECOMMENDED)
+--------------------------------------------------
+
+1. Open PowerShell / Command Prompt / Terminal inside the project folder.
+
+2. Build the Docker image:
+   docker build -t machine-output-app .
+
+3. Run the container:
+   docker run -d -p 8000:8000 --name machine-output-app machine-output-app
+
+4. Open your browser and go to:
+   http://localhost:8000
+
+
+--- Useful Docker Controls ---
+# Stop container:
+docker stop machine-output-app
+
+# Start container again:
+docker start machine-output-app
+
+# Remove container:
+docker rm -f machine-output-app
+
+# Check container logs:
+docker logs machine-output-app
+
+
+--------------------------------------------------
+OPTION 2: RUN DIRECTLY WITH PYTHON (NO DOCKER)
+--------------------------------------------------
+
+1. Open PowerShell / Command Prompt inside the project folder.
+
+2. Install required Python packages:
+   pip install -r requirements.txt
+
+3. Start the application server:
+   uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+4. Open your browser and go to:
+   http://localhost:8000
+
+
+--------------------------------------------------
+OPTION 3: ACCESS FROM PHONE / ANOTHER DEVICE (SAME WI-FI)
+--------------------------------------------------
+
+1. On the PC running the app, find its IP address:
+   ipconfig   (on Windows)
+   ifconfig   (on Mac/Linux)
+
+2. Look for IPv4 Address (e.g., 192.168.1.10).
+
+3. On any phone, laptop, or tablet connected to the same Wi-Fi, open:
+   http://<YOUR-IP-ADDRESS>:8000
+   Example: http://192.168.1.10:8000

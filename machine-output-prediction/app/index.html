@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Machine Output Prediction System | Industrial ML Intelligence</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+    <!-- Top Navigation Header -->
+    <header class="top-nav">
+        <div class="nav-brand">
+            <div class="brand-logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div class="brand-text">
+                <span class="institution-tag">Academic Research Project</span>
+                <span class="lab-title">Industrial Systems & AI Modeling Lab</span>
+            </div>
+        </div>
+        <div class="nav-status">
+            <span class="status-indicator online"></span>
+            <span class="status-text">ML Pipeline Active</span>
+            <span class="version-badge">v1.6.1-Scikit</span>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+
+        <!-- Hero Header -->
+        <div class="header">
+            <div class="classic-seal">
+                <i class="fa-solid fa-industry"></i>
+            </div>
+            <span class="header-badge">Regression Intelligence & Yield Prediction</span>
+            <h1>Machine Output Prediction System</h1>
+            <p class="subtitle">An advanced machine learning framework evaluating 19 operational parameters to predict hourly manufacturing yield</p>
+
+            <!-- Quick Demo Presets for Evaluators / Teachers -->
+            <div class="preset-bar">
+                <span class="preset-label"><i class="fa-solid fa-wand-magic-sparkles"></i> Teacher Quick Presets:</span>
+                <button class="preset-btn" onclick="applyPreset('optimal')"><i class="fa-solid fa-circle-check"></i> High Yield Run</button>
+                <button class="preset-btn" onclick="applyPreset('standard')"><i class="fa-solid fa-sliders"></i> Standard Operating</button>
+                <button class="preset-btn" onclick="applyPreset('maintenance')"><i class="fa-solid fa-triangle-exclamation"></i> Low Performance</button>
+            </div>
+        </div>
+
+        <form id="predictionForm" onsubmit="event.preventDefault(); predictOutput();">
+
+            <div class="form-sections">
+
+                <!-- Section 1: Thermal & Process Controls -->
+                <div class="card-section">
+                    <div class="section-header">
+                        <div class="section-icon"><i class="fa-solid fa-temperature-high"></i></div>
+                        <div>
+                            <h2 class="section-title">Thermal & Thermal Process Controls</h2>
+                            <p class="section-desc">Key temperature, pressure, and cycle timing metrics</p>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+
+                        <div class="input-group">
+                            <label for="Injection_Temperature">
+                                <span><i class="fa-solid fa-fire-burner"></i> Injection Temp (°C)</span>
+                                <span class="range-hint">180 - 300</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="number" id="Injection_Temperature" value="220" min="180" max="300" step="any" required>
+                                <span class="unit-tag">°C</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="Injection_Pressure">
+                                <span><i class="fa-solid fa-gauge-high"></i> Injection Pressure</span>
+                                <span class="range-hint">80 - 150</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="number" id="Injection_Pressure" value="120" min="80" max="150" step="any" required>
+                                <span class="unit-tag">bar</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="Cycle_Time">
+                                <span><i class="fa-solid fa-stopwatch"></i> Cycle Time</span>
+                                <span class="range-hint">16.3 - 60</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="number" id="Cycle_Time" value="35" min="16.3" max="60" step="any" required>
+                                <span class="unit-tag">sec</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="Cooling_Time">
+                                <span><i class="fa-solid fa-snowflake"></i> Cooling Time</span>
+                                <span class="range-hint">8 - 19.9</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="number" id="Cooling_Time" value="12" min="8" max="19.9" step="any" required>
+                                <span class="unit-tag">sec</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="Material_Viscosity">
+                                <span><i class="fa-solid fa-droplet"></i> Material Viscosity</span>
+                                <span class="range-hint">104.6 - 1000</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="number" id="Material_Viscosity" value="250" min="104.6" max="1000" step="any" required>
+                                <span class="unit-tag">mPa·s</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="Ambient_Temperature">
+                                <span><i class="fa-solid fa-wind"></i> Ambient Temp (°C)</span>
+                                <span class="range-hint">18 - 28</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="number" id="Ambient_Temperature" value="23" min="18" max="28" step="any" required>
+                                <span class="unit-tag">°C</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Section 2: Machine & Maintenance Setup -->
+                <div class="card-section">
+                    <div class="section-header">
+                        <div class="section-icon"><i class="fa-solid fa-gears"></i></div>
+                        <div>
+                            <h2 class="section-title">Machine & Operator Specifications</h2>
+                            <p class="section-desc">Equipment age, maintenance logs, and workforce factors</p>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+
+                        <div class="input-group">
+                            <label for="Machine_Age">
+                                <span><i class="fa-solid fa-calendar-days"></i> Machine Age</span>
+                                <span class="range-hint">1 - 15 yrs</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="number" id="Machine_Age" value="7" min="1" max="15" step="any" required>
+                                <span class="unit-tag">yrs</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="Operator_Experience">
+                                <span><i class="fa-solid fa-user-gear"></i> Operator Exp.</span>
+                                <span class="range-hint">1 - 120 hrs</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="number" id="Operator_Experience" value="30" min="1" max="120" step="any" required>
+                                <span class="unit-tag">hrs</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="Maintenance_Hours">
+                                <span><i class="fa-solid fa-screwdriver-wrench"></i> Maintenance Hours</span>
+                                <span class="range-hint">26 - 500</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="number" id="Maintenance_Hours" value="50" min="26" max="500" step="any" required>
+                                <span class="unit-tag">hrs</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="Machine_Type">
+                                <span><i class="fa-solid fa-microchip"></i> Machine Type</span>
+                            </label>
+                            <select id="Machine_Type" required>
+                                <option value="Type_A">Type A (High Precision)</option>
+                                <option value="Type_B" selected>Type B (Standard Hydraulic)</option>
+                                <option value="Type_C">Type C (Heavy Duty Electric)</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Section 3: Schedule & Production Shifts -->
+                <div class="card-section">
+                    <div class="section-header">
+                        <div class="section-icon"><i class="fa-solid fa-clock"></i></div>
+                        <div>
+                            <h2 class="section-title">Schedule & Operational Shifts</h2>
+                            <p class="section-desc">Shift configuration, grade material, and timestamp data</p>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+
+                        <div class="input-group">
+                            <label for="Shift">
+                                <span><i class="fa-solid fa-business-time"></i> Shift</span>
+                            </label>
+                            <select id="Shift" required>
+                                <option value="Morning" selected>Morning Shift</option>
+                                <option value="Evening">Evening Shift</option>
+                                <option value="Night">Night Shift</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="Material_Grade">
+                                <span><i class="fa-solid fa-cubes"></i> Material Grade</span>
+                            </label>
+                            <select id="Material_Grade" required>
+                                <option value="Grade_A">Grade A (High Density)</option>
+                                <option value="Standard" selected>Standard Polymer</option>
+                                <option value="Premium">Premium Synthetic</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="Day_of_Week">
+                                <span><i class="fa-solid fa-calendar-day"></i> Day of Week</span>
+                            </label>
+                            <select id="Day_of_Week" required>
+                                <option value="Monday" selected>Monday</option>
+                                <option value="Tuesday">Tuesday</option>
+                                <option value="Wednesday">Wednesday</option>
+                                <option value="Thursday">Thursday</option>
+                                <option value="Friday">Friday</option>
+                                <option value="Saturday">Saturday</option>
+                                <option value="Sunday">Sunday</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="Hour">
+                                <span><i class="fa-solid fa-clock-rotate-left"></i> Hour of Day</span>
+                                <span class="range-hint">0 - 23</span>
+                            </label>
+                            <input type="number" id="Hour" value="10" min="0" max="23" step="1" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="Day">
+                                <span><i class="fa-solid fa-calendar"></i> Day of Month</span>
+                                <span class="range-hint">1 - 31</span>
+                            </label>
+                            <input type="number" id="Day" value="13" min="1" max="31" step="1" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="Month">
+                                <span><i class="fa-solid fa-calendar-days"></i> Month Code</span>
+                                <span class="range-hint">1 - 2</span>
+                            </label>
+                            <input type="number" id="Month" value="1" min="1" max="2" step="1" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="DayOfWeek">
+                                <span><i class="fa-solid fa-hashtag"></i> DayOfWeek Code</span>
+                                <span class="range-hint">0 - 6</span>
+                            </label>
+                            <input type="number" id="DayOfWeek" value="0" min="0" max="6" step="1" required>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Section 4: Efficiency & Utilization -->
+                <div class="card-section">
+                    <div class="section-header">
+                        <div class="section-icon"><i class="fa-solid fa-chart-line"></i></div>
+                        <div>
+                            <h2 class="section-title">Efficiency & Utilization Telemetry</h2>
+                            <p class="section-desc">Real-time performance coefficient metrics</p>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+
+                        <div class="input-group">
+                            <label for="Efficiency_Score">
+                                <span><i class="fa-solid fa-bolt"></i> Efficiency Score</span>
+                                <span class="range-hint">0.006 - 0.840</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="number" id="Efficiency_Score" value="0.20" min="0.006" max="0.840" step="0.001" required>
+                                <span class="unit-tag">ratio</span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="Machine_Utilization">
+                                <span><i class="fa-solid fa-chart-pie"></i> Machine Utilization</span>
+                                <span class="range-hint">0.001 - 0.755</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <input type="number" id="Machine_Utilization" value="0.35" min="0.001" max="0.755" step="0.001" required>
+                                <span class="unit-tag">ratio</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Submit Button Area -->
+            <div class="button-container">
+                <button type="submit" id="predictBtn">
+                    <span class="btn-text"><i class="fa-solid fa-calculator"></i> Execute ML Output Prediction</span>
+                    <span class="btn-loader" id="btnLoader"><i class="fa-solid fa-circle-notch fa-spin"></i> Processing...</span>
+                </button>
+            </div>
+
+        </form>
+
+        <!-- Prediction Result Panel -->
+        <div class="result-card" id="result">
+            <div class="result-header">
+                <span class="result-badge"><i class="fa-solid fa-square-check"></i> ML Model Inference Output</span>
+                <h2>Predicted Hourly Production Yield</h2>
+            </div>
+
+            <div class="prediction-display">
+                <div class="prediction-value-box">
+                    <span id="predictionValue">0.00</span>
+                    <span class="prediction-unit">Parts / Hour</span>
+                </div>
+            </div>
+
+            <!-- Derived Analytics Breakdown -->
+            <div class="analytics-row">
+                <div class="metric-box">
+                    <div class="metric-icon"><i class="fa-solid fa-boxes-stacked"></i></div>
+                    <div class="metric-info">
+                        <span class="metric-label">Estimated 24h Yield</span>
+                        <span class="metric-value" id="dailyYield">0 Parts</span>
+                    </div>
+                </div>
+
+                <div class="metric-box">
+                    <div class="metric-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <div class="metric-info">
+                        <span class="metric-label">Thermal/Pressure Ratio</span>
+                        <span class="metric-value" id="tempPressRatio">0.00</span>
+                    </div>
+                </div>
+
+                <div class="metric-box">
+                    <div class="metric-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+                    <div class="metric-info">
+                        <span class="metric-label">Total Cycle Time</span>
+                        <span class="metric-value" id="totalCycleTime">0.0 sec</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Container -->
+        <div class="error" id="error">
+            <i class="fa-solid fa-triangle-exclamation"></i> <span id="errorText"></span>
+        </div>
+
+        <!-- Footer for Teachers / Evaluators -->
+        <footer class="footer">
+            <p>Designed for Academic Evaluation & Industrial Automation | <strong>Scikit-Learn Machine Output Prediction Engine</strong></p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script>
+
+function applyPreset(type) {
+    const presets = {
+        optimal: {
+            Injection_Temperature: 250,
+            Injection_Pressure: 135,
+            Cycle_Time: 25,
+            Cooling_Time: 10,
+            Material_Viscosity: 400,
+            Ambient_Temperature: 22,
+            Machine_Age: 2,
+            Operator_Experience: 90,
+            Maintenance_Hours: 120,
+            Shift: 'Morning',
+            Machine_Type: 'Type_A',
+            Material_Grade: 'Premium',
+            Day_of_Week: 'Wednesday',
+            Hour: 10,
+            Day: 15,
+            Month: 1,
+            DayOfWeek: 2,
+            Efficiency_Score: 0.75,
+            Machine_Utilization: 0.68
+        },
+        standard: {
+            Injection_Temperature: 220,
+            Injection_Pressure: 120,
+            Cycle_Time: 35,
+            Cooling_Time: 12,
+            Material_Viscosity: 250,
+            Ambient_Temperature: 23,
+            Machine_Age: 7,
+            Operator_Experience: 30,
+            Maintenance_Hours: 50,
+            Shift: 'Morning',
+            Machine_Type: 'Type_B',
+            Material_Grade: 'Standard',
+            Day_of_Week: 'Monday',
+            Hour: 10,
+            Day: 13,
+            Month: 1,
+            DayOfWeek: 0,
+            Efficiency_Score: 0.20,
+            Machine_Utilization: 0.35
+        },
+        maintenance: {
+            Injection_Temperature: 190,
+            Injection_Pressure: 90,
+            Cycle_Time: 50,
+            Cooling_Time: 18,
+            Material_Viscosity: 150,
+            Ambient_Temperature: 27,
+            Machine_Age: 14,
+            Operator_Experience: 5,
+            Maintenance_Hours: 450,
+            Shift: 'Night',
+            Machine_Type: 'Type_C',
+            Material_Grade: 'Standard',
+            Day_of_Week: 'Friday',
+            Hour: 22,
+            Day: 28,
+            Month: 2,
+            DayOfWeek: 4,
+            Efficiency_Score: 0.05,
+            Machine_Utilization: 0.15
+        }
+    };
+
+    const selected = presets[type];
+    if (!selected) return;
+
+    for (const [key, value] of Object.entries(selected)) {
+        const el = document.getElementById(key);
+        if (el) {
+            el.value = value;
+            // flash highlight
+            el.classList.add('preset-highlight');
+            setTimeout(() => el.classList.remove('preset-highlight'), 600);
+        }
+    }
+}
+
+async function predictOutput() {
+
+    const data = {
+        Injection_Temperature: parseFloat(document.getElementById("Injection_Temperature").value),
+        Injection_Pressure: parseFloat(document.getElementById("Injection_Pressure").value),
+        Cycle_Time: parseFloat(document.getElementById("Cycle_Time").value),
+        Cooling_Time: parseFloat(document.getElementById("Cooling_Time").value),
+        Material_Viscosity: parseFloat(document.getElementById("Material_Viscosity").value),
+        Ambient_Temperature: parseFloat(document.getElementById("Ambient_Temperature").value),
+        Machine_Age: parseFloat(document.getElementById("Machine_Age").value),
+        Operator_Experience: parseFloat(document.getElementById("Operator_Experience").value),
+        Maintenance_Hours: parseFloat(document.getElementById("Maintenance_Hours").value),
+        Shift: document.getElementById("Shift").value,
+        Machine_Type: document.getElementById("Machine_Type").value,
+        Material_Grade: document.getElementById("Material_Grade").value,
+        Day_of_Week: document.getElementById("Day_of_Week").value,
+        Hour: parseInt(document.getElementById("Hour").value),
+        Day: parseInt(document.getElementById("Day").value),
+        Month: parseInt(document.getElementById("Month").value),
+        DayOfWeek: parseInt(document.getElementById("DayOfWeek").value),
+        Efficiency_Score: parseFloat(document.getElementById("Efficiency_Score").value),
+        Machine_Utilization: parseFloat(document.getElementById("Machine_Utilization").value)
+    };
+
+    const rangeLimits = {
+        Injection_Temperature: { min: 180, max: 300, label: "Injection Temperature" },
+        Injection_Pressure: { min: 80, max: 150, label: "Injection Pressure" },
+        Cycle_Time: { min: 16.3, max: 60, label: "Cycle Time" },
+        Cooling_Time: { min: 8, max: 19.9, label: "Cooling Time" },
+        Material_Viscosity: { min: 104.6, max: 1000, label: "Material Viscosity" },
+        Ambient_Temperature: { min: 18, max: 28, label: "Ambient Temperature" },
+        Machine_Age: { min: 1, max: 15, label: "Machine Age" },
+        Operator_Experience: { min: 1, max: 120, label: "Operator Experience" },
+        Maintenance_Hours: { min: 26, max: 500, label: "Maintenance Hours" },
+        Hour: { min: 0, max: 23, label: "Hour" },
+        Day: { min: 1, max: 31, label: "Day" },
+        Month: { min: 1, max: 2, label: "Month" },
+        DayOfWeek: { min: 0, max: 6, label: "DayOfWeek" },
+        Efficiency_Score: { min: 0.006, max: 0.840, label: "Efficiency Score" },
+        Machine_Utilization: { min: 0.001, max: 0.755, label: "Machine Utilization" }
+    };
+
+    // Range Validation
+    for (const [key, limit] of Object.entries(rangeLimits)) {
+        const val = data[key];
+        if (isNaN(val) || val < limit.min || val > limit.max) {
+            showError(`Validation Error: ${limit.label} must be between ${limit.min} and ${limit.max}.`);
+            return;
+        }
+    }
+
+    // Loader UI
+    const btnText = document.querySelector('.btn-text');
+    const btnLoader = id('btnLoader');
+    btnText.style.display = 'none';
+    btnLoader.style.display = 'inline-block';
+
+    try {
+        const response = await fetch("/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.detail || "Prediction failed on server");
+        }
+
+        // Animate counter
+        animateCounter('predictionValue', result.predicted_parts_per_hour);
+
+        // Derived metrics display
+        const partsPerHour = parseFloat(result.predicted_parts_per_hour);
+        const dailyParts = Math.round(partsPerHour * 24);
+        id('dailyYield').textContent = `${dailyParts.toLocaleString()} Parts`;
+
+        const ratio = (data.Injection_Temperature / data.Injection_Pressure).toFixed(2);
+        id('tempPressRatio').textContent = `${ratio} °C/bar`;
+
+        const totalCycle = (data.Cycle_Time + data.Cooling_Time).toFixed(1);
+        id('totalCycleTime').textContent = `${totalCycle} sec`;
+
+        id("result").style.display = "block";
+        id("error").style.display = "none";
+        
+        // Scroll smoothly to results
+        id("result").scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    } catch (error) {
+        showError("Prediction Error: " + error.message);
+    } finally {
+        btnText.style.display = 'inline-block';
+        btnLoader.style.display = 'none';
+    }
+}
+
+function showError(msg) {
+    id("errorText").textContent = msg;
+    id("error").style.display = "block";
+    id("result").style.display = "none";
+    id("error").scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function id(name) {
+    return document.getElementById(name);
+}
+
+function animateCounter(elementId, targetValue) {
+    const el = id(elementId);
+    const start = 0;
+    const duration = 800; // ms
+    const startTime = performance.now();
+
+    function update(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const current = start + (targetValue - start) * easeOutQuad(progress);
+        el.textContent = current.toFixed(2);
+
+        if (progress < 1) {
+            requestAnimationFrame(update);
+        }
+    }
+
+    requestAnimationFrame(update);
+}
+
+function easeOutQuad(t) {
+    return t * (2 - t);
+}
+
+</script>
+
+</body>
+
+</html>
